@@ -45,5 +45,7 @@ data class ThrottleConfig(
     val params: ThrottleParams
         get() = ThrottleParams(downloadSpeedKbps, uploadSpeedKbps, latencyMs, jitterMs, packetLossPercent)
 
-    fun ruleFor(packageName: String): AppRule? = appRules.firstOrNull { it.packageName == packageName }
+    fun runForIp(deviceIp: String): AppRule? = appRules.firstOrNull { rule ->
+    rule.throttle?.targetIps?.contains(deviceIp) == true
 }
+
