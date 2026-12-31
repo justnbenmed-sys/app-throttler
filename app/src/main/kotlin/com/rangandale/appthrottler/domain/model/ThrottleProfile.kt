@@ -8,10 +8,9 @@ data class ThrottleProfile(
     val latencyMs: Int,
     val jitterMs: Int,
     val packetLossPercent: Float,
-    val selectedAppPackages: List<String>,
-    val isPreset: Boolean = false,
+    val targetIps: List<String>,
+    val isPreset: Boolean = false
 )
-
 object PresetProfiles {
     val twoG = ThrottleProfile(
         name = "2G",
